@@ -1,9 +1,14 @@
 #nullable disable
 using Branef.BRPlantao.Domain.Logs;
 using Branef.BRPlantao.Domain.Users.Enums;
+using Branef.BRPlantao.SharedKernel.Attributes;
 using Branef.BRPlantao.SharedKernel.Enums;
+using Branef.BRPlantao.SharedKernel.Utils.Extensions;
 using Conecti.Common.Exceptions;
+using Newtonsoft.Json;
+using Newtonsoft.Json.Serialization;
 using System.Globalization;
+using System.Reflection;
 
 namespace Branef.BRPlantao.Infrastructure.AuditLogs;
 
@@ -25,15 +30,15 @@ public static class AuditLogHelper
        };
 
     /// <summary>
-    /// Serializa um objeto para JSON usando configurações padrão.
+    /// Serializa um objeto para JSON mascarando propriedades marcadas com [SensitiveData].
     /// </summary>
     public static string Serialize(object obj)
     {
-        return Newtonsoft.Json.JsonConvert.SerializeObject(obj,
-            new Newtonsoft.Json.JsonSerializerSettings
+        return JsonConvert.SerializeObject(obj,
+            new JsonSerializerSettings
             {
-                ContractResolver = new Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver(),
-                NullValueHandling = Newtonsoft.Json.NullValueHandling.Include
+                ContractResolver = new SensitiveDataMaskingContractResolver(),
+                NullValueHandling = NullValueHandling.Include
             });
     }
 
@@ -74,5 +79,31 @@ public static class AuditLogHelper
             data.StatusCode);
 
         await auditLogRepository.AddAsync(auditInternalLog);
+    }
+
+    /// <summary>
+    /// Contract resolver que substitui o valor de propriedades [SensitiveData] por "**********" no JSON de auditoria.
+    /// </summary>
+    private sealed class SensitiveDataMaskingContractResolver : CamelCasePropertyNamesContractResolver
+    {
+        protected override JsonProperty CreateProperty(MemberInfo member, MemberSerialization memberSerialization)
+        {
+            var property = base.CreateProperty(member, memberSerialization);
+
+            if (member.GetCustomAttribute<SensitiveDataAttribute>() is not null)
+            {
+                property.ValueProvider = new MaskedValueProvider(MaskedFieldExtensions.MaskedValue);
+            }
+
+            return property;
+        }
+    }
+
+    private sealed class MaskedValueProvider : IValueProvider
+    {
+        private readonly string _maskedValue;
+        public MaskedValueProvider(string maskedValue) => _maskedValue = maskedValue;
+        public object GetValue(object target) => _maskedValue;
+        public void SetValue(object target, object value) { }
     }
 }

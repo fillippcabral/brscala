@@ -11,6 +11,7 @@ using Branef.BRPlantao.Domain.Notifications.Repositories;
 using Branef.BRPlantao.Domain.ProcessedEvents;
 using Branef.BRPlantao.Domain.Reports;
 using Branef.BRPlantao.Domain.Users;
+using Branef.BRPlantao.Infrastructure.AuditLogs;
 using Branef.BRPlantao.Infrastructure.Database.Maps;
 using Branef.BRPlantao.Infrastructure.Database.Repositories;
 using Conecti.Data.ConnectionStrings;
@@ -22,6 +23,7 @@ using Microsoft.Extensions.DependencyInjection;
 using NHibernate;
 using NHibernate.Dialect;
 using NHibernate.Dialect.Function;
+using NHibernate.Event;
 
 namespace Branef.BRPlantao.Infrastructure.Installers;
 
@@ -40,6 +42,8 @@ public static class DatabaseInstaller
             db = db.ShowSql();
         #endif
 
+        var auditInterceptor = new NHibernateAuditInterceptor();
+
         return Fluently
             .Configure()
             .Database(db)
@@ -47,6 +51,12 @@ public static class DatabaseInstaller
                 .FluentMappings
                 .AddFromAssemblyOf<DatabaseAssembly>()
                 .Conventions.Add(DefaultLazy.Never()))
+            .ExposeConfiguration(cfg =>
+            {
+                cfg.AppendListeners(ListenerType.PostInsert, new IPostInsertEventListener[] { auditInterceptor });
+                cfg.AppendListeners(ListenerType.PostUpdate, new IPostUpdateEventListener[] { auditInterceptor });
+                cfg.AppendListeners(ListenerType.PostDelete, new IPostDeleteEventListener[] { auditInterceptor });
+            })
             .BuildSessionFactory();
     }
 

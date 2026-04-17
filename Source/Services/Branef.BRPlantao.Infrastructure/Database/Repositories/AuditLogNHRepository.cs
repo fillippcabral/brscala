@@ -20,4 +20,11 @@ public class AuditLogNHRepository : EventBusRepository<AuditLog>, IAuditLogRepos
         }
     }
 
+    public async Task AddAsync(AuditDataAccess auditDataAccess)
+    {
+        using (var unitOfWork = UnitOfWorkFactory.Get(false))
+        {
+            await base.AddAsync(auditDataAccess);
+        }
+    }
 }

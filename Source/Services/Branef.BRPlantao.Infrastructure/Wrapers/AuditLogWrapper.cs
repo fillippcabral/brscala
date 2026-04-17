@@ -4,6 +4,7 @@ using Branef.BRPlantao.Infrastructure.AuditLogs;
 using Branef.BRPlantao.SharedKernel.Attributes;
 using Conecti.Cqrs.Commands;
 using Conecti.Cqrs.Events;
+using Conecti.Cqrs.Requests;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
@@ -55,5 +56,28 @@ public static class AuditLogWrapper
         var logger = serviceProvider.GetRequiredService<ILogger<AuditLogEventObserver<TEvent>>>();
 
         return new AuditLogEventObserver<TEvent>(handler, auditLogRepository, userRepository, httpContextAccessor, logger);
+    }
+
+    /// <summary>
+    /// Envolve um query handler com o AuditDataAccessObserver se o handler tiver o atributo [AuditDataAccess]
+    /// </summary>
+    public static IRequestHandler<TQuery, TResult> WrapWithAuditDataAccess<TQuery, TResult>(
+        IRequestHandler<TQuery, TResult> handler,
+        IServiceProvider serviceProvider)
+        where TQuery : class, IRequest<TResult>
+        where TResult : IRequestResult
+    {
+        var handlerType = handler.GetType();
+        var hasAuditAttribute = handlerType.GetCustomAttribute<AuditDataAccessAttribute>() != null;
+
+        if (!hasAuditAttribute)
+            return handler;
+
+        var userRepository = serviceProvider.GetRequiredService<IUserRepository>();
+        var auditLogRepository = serviceProvider.GetRequiredService<IAuditLogRepository>();
+        var httpContextAccessor = serviceProvider.GetRequiredService<IHttpContextAccessor>();
+        var logger = serviceProvider.GetRequiredService<ILogger<AuditDataAccessObserver<TQuery, TResult>>>();
+
+        return new AuditDataAccessObserver<TQuery, TResult>(handler, auditLogRepository, userRepository, httpContextAccessor, logger);
     }
 }

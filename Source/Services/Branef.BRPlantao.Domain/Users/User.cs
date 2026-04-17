@@ -1,9 +1,11 @@
 using Branef.BRPlantao.Domain.Users.Enums;
+using Branef.BRPlantao.SharedKernel.Attributes;
 using Conecti.Common.Exceptions;
 using Conecti.Cqrs.Domains;
 
 namespace Branef.BRPlantao.Domain.Users;
 
+[SensitiveData]
 public class User : AggregateRoot<string>
 {
     public User()
@@ -32,10 +34,13 @@ public class User : AggregateRoot<string>
 
     public string? AutenticatorId { get; protected set; }
     public string Name { get; protected set; }
+    [SensitiveData]
     public string Email { get; protected set; }
     public UserTypeEnum UserType { get; protected set; }
     public bool Active { get; protected set; }
+    [SensitiveData]
     public string? Phone { get; protected set; }
+    [SensitiveData]
     public string? CPF { get; protected set; }
     public bool EmailVerified { get; protected set; }
     public bool IsFirstAccess { get; protected set; }

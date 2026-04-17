@@ -1,9 +1,11 @@
 ﻿using Branef.BRPlantao.Domain.Users.Enums;
+using Branef.BRPlantao.SharedKernel.Attributes;
 using Conecti.Common.Exceptions;
 using Conecti.Cqrs.Domains;
 
 namespace Branef.BRPlantao.Domain.Users;
 
+[SensitiveData]
 public class DoctorProfessionalRecord : IEntity<Guid>
 {
     public DoctorProfessionalRecord()
@@ -46,10 +48,14 @@ public class DoctorProfessionalRecord : IEntity<Guid>
     public Guid Id { get; protected set; }
     public string UserDoctorId { get; protected set; }
     public ProfessionalRecordTypeEnum Type { get; protected set; }
+    [SensitiveData]
     public string Course { get; protected set; }
+    [SensitiveData]
     public string EducationalInstitution { get; protected set; }
+    [SensitiveData]
     public string? RQE { get; protected set; }
     public bool IsCompleted { get; protected set; }
+    [SensitiveData]
     public string? ProfessionalRecordName { get; protected set; }
     public int? SpecialtyId { get; protected set; }
     public long? YearCompleted { get; protected set; }

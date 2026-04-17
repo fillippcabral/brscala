@@ -1,4 +1,5 @@
 ﻿using Branef.BRPlantao.Domain.Users.Enums;
+using Branef.BRPlantao.SharedKernel.Attributes;
 
 namespace Branef.BRPlantao.Domain.Users;
 
@@ -25,6 +26,7 @@ public class UserDoctor : User
         CityId = cityId;
     }
 
+    [SensitiveData]
     public string CRM { get; protected set; }
     public int StateId { get; protected set; }
     public int CityId { get; protected set; }

@@ -3,6 +3,7 @@ using Branef.BRPlantao.API.Extensions;
 using Branef.BRPlantao.API.Helpers;
 using Branef.BRPlantao.API.Middlewares;
 using Branef.BRPlantao.Infrastructure;
+using Branef.BRPlantao.Infrastructure.AuditLogs;
 using Conecti.LogSystem;
 using Conecti.Mvc;
 using Conecti.Trace;
@@ -45,6 +46,9 @@ var env = app.Environment;
 
 var httpContextAccessor = app.Services.GetRequiredService<IHttpContextAccessor>();
 KeycloakJwtHelper.Configure(httpContextAccessor);
+
+var scopeFactory = app.Services.GetRequiredService<IServiceScopeFactory>();
+NHibernateAuditInterceptor.Initialize(scopeFactory, httpContextAccessor);
 
 if (!env.IsDevelopment())
 {
