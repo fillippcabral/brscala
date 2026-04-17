@@ -1,0 +1,11 @@
+Id,Name,Complexity
+1,UTI,High
+2,Enfermaria,Medium
+3,Emergência,Medium
+4,Centro Cirúrgico,Specialist
+5,Vermelhista (Tipo de Atendimento),High
+6,Ambulatório,Low
+7,Hemodinâmica / Imagem,Specialist
+8,Unidade de Internação,Medium
+9,Pronto Atendimento (PA),Low
+10,Setor Administrativo,None

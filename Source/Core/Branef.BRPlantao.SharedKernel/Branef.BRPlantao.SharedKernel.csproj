@@ -1,0 +1,76 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;8618</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;8618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Authorization\**" />
+    <EmbeddedResource Remove="Authorization\**" />
+    <None Remove="Authorization\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.SimpleNotificationService" Version="4.0.1" />
+    <PackageReference Include="AWSSDK.SQS" Version="4.0.1.1" />
+    <PackageReference Include="ClosedXML" Version="0.105.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc" Version="2.3.0" />
+    <PackageReference Include="NHibernate" Version="5.5.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="7.2.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Conecti.Cache">
+      <HintPath>..\..\..\Libraries\Conecti.Cache.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Common">
+      <HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs.MassTransit">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.MassTransit.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data">
+      <HintPath>..\..\..\Libraries\Conecti.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data.Nhibernate">
+      <HintPath>..\..\..\Libraries\Conecti.Data.Nhibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.LogSystem">
+      <HintPath>..\..\..\Libraries\Conecti.LogSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Mvc">
+      <HintPath>..\..\..\Libraries\Conecti.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Notification">
+      <HintPath>..\..\..\Libraries\Conecti.Notification.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Security">
+      <HintPath>..\..\..\Libraries\Conecti.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Storage">
+      <HintPath>..\..\..\Libraries\Conecti.Storage.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Trace">
+      <HintPath>..\..\..\Libraries\Conecti.Trace.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Validation">
+      <HintPath>..\..\..\Libraries\Conecti.Validation.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Worker">
+      <HintPath>..\..\..\Libraries\Conecti.Worker.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

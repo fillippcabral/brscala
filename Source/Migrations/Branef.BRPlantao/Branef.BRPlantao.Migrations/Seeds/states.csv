@@ -1,0 +1,28 @@
+﻿Id,CountryId,Code,Name,Acronym,Active
+1;1;;Acre;AC;true
+2;1;;Alagoas;AL;true
+3;1;;Amazonas;AM;true
+4;1;;Amapá;AP;true
+5;1;;Bahia;BA;true
+6;1;;Ceará;CE;true
+7;1;;Distrito Federal;DF;true
+8;1;;Espírito Santo;ES;true
+9;1;;Goiás;GO;true
+10;1;;Maranhão;MA;true
+11;1;;Minas Gerais;MG;true
+12;1;;Mato Grosso do Sul;MS;true
+13;1;;Mato Grosso;MT;true
+14;1;;Pará;PA;true
+15;1;;Paraíba;PB;true
+16;1;;Pernambuco;PE;true
+17;1;;Piauí;PI;true
+18;1;;Paraná;PR;true
+19;1;;Rio de Janeiro;RJ;true
+20;1;;Rio Grande do Norte;RN;true
+21;1;;Rondônia;RO;true
+22;1;;Roraima;RR;true
+23;1;;Rio Grande do Sul;RS;true
+24;1;;Santa Catarina;SC;true
+25;1;;Sergipe;SE;true
+26;1;;São Paulo;SP;true
+27;1;;Tocantins;TO;true

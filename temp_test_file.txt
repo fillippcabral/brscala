@@ -1,0 +1,203 @@
+﻿using Branef.BRPlantao.Application.DoctorAffiliations.QueryHandlers;
+using FluentAssertions;
+
+namespace Branef.BRPlantao.Application.Tests.DoctorAffiliations;
+
+public class GetInstitutionDoctorAffiliationByIdQueryHandlerTests
+{
+    [Fact]
+    public void Query_WhenSetIdsWithValidValues_ShouldStoreCorrectly()
+    {
+        // Arrange
+        var institutionId = Guid.NewGuid();
+        var id = Guid.NewGuid();
+        var query = new GetInstitutionDoctorAffiliationByIdQuery();
+
+        // Act
+        query.SetIds(institutionId, id);
+
+        // Assert
+        query.Id.Should().Be(id);
+        query.InstitutionId.Should().Be(institutionId);
+    }
+
+    [Fact]
+    public void Query_WhenUnitIdProvided_ShouldStoreUnitId()
+    {
+        // Arrange
+        var unitId = Guid.NewGuid();
+        var query = new GetInstitutionDoctorAffiliationByIdQuery
+        {
+            UnitId = unitId
+        };
+
+        // Assert
+        query.UnitId.Should().Be(unitId);
+    }
+
+    [Fact]
+    public void Query_WhenUnitIdIsNull_ShouldAllowNullValue()
+    {
+        // Arrange
+        var query = new GetInstitutionDoctorAffiliationByIdQuery
+        {
+            UnitId = null
+        };
+
+        // Assert
+        query.UnitId.Should().BeNull();
+    }
+
+    [Fact]
+    public void Query_WhenCreated_ShouldHavePropertiesWithDefaultValues()
+    {
+        // Arrange & Act
+        var query = new GetInstitutionDoctorAffiliationByIdQuery();
+
+        // Assert
+        query.Id.Should().Be(Guid.Empty);
+        query.InstitutionId.Should().Be(Guid.Empty);
+        query.UnitId.Should().BeNull();
+    }
+
+    [Fact]
+    public void Result_WhenCreated_ShouldStorePropertiesCorrectly()
+    {
+        // Arrange
+        var id = Guid.NewGuid();
+        var name = "Dr. Joï¿½o Silva";
+        var crm = "123456";
+        var email = "joao.silva@example.com";
+        var phone = "(71) 99999-9999";
+        var stateName = "Bahia";
+        var cityName = "Salvador";
+        var active = true;
+        var startDate = DateTime.UtcNow;
+        var userDoctorId = Guid.NewGuid().ToString();
+
+        // Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = id,
+            UserDoctorId = userDoctorId,
+            Active = active,
+            StartDate = startDate,
+        };
+
+        // Assert
+        result.Id.Should().Be(id);
+        result.UserDoctorId.Should().Be(userDoctorId);
+        result.Active.Should().Be(active);
+        result.StartDate.Should().Be(startDate);
+    }
+
+    [Fact]
+    public void Result_WhenUnitIdIsNull_ShouldAllowNullValue()
+    {
+        // Arrange & Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = Guid.NewGuid(),
+            Name = "Dr. Maria Santos",
+            CRM = "654321",
+            UserDoctorEmail = "maria.santos@example.com",
+            Phone = "(71) 88888-8888",
+            StateName = "Sï¿½o Paulo",
+            CityName = "Sï¿½o Paulo",
+            UserDoctorId = Guid.NewGuid().ToString(),
+            Active = false,
+            StartDate = DateTime.UtcNow,
+            UnitId = null
+        };
+
+        // Assert
+        result.UnitId.Should().BeNull();
+    }
+
+    [Fact]
+    public void Result_WhenActiveIsTrue_ShouldReflectActiveStatus()
+    {
+        // Arrange & Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = Guid.NewGuid(),
+            UserDoctorId = Guid.NewGuid().ToString(),
+            Active = true,
+            StartDate = DateTime.UtcNow
+        };
+
+        // Assert
+        result.Active.Should().BeTrue();
+    }
+
+    [Fact]
+    public void Result_WhenActiveIsFalse_ShouldReflectInactiveStatus()
+    {
+        // Arrange & Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = Guid.NewGuid(),
+            UserDoctorId = Guid.NewGuid().ToString(),
+            Active = false,
+            StartDate = DateTime.UtcNow
+        };
+
+        // Assert
+        result.Active.Should().BeFalse();
+    }
+
+    [Fact]
+    public void Result_WhenStartDateSet_ShouldStoreDateCorrectly()
+    {
+        // Arrange
+        var startDate = new DateTime(2024, 1, 15, 10, 30, 0);
+
+        // Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = Guid.NewGuid(),
+            Name = "Dr. Pedro Souza",
+            CRM = "901234",
+            UserDoctorEmail = "pedro.souza@example.com",
+            Phone = "(71) 55555-5555",
+            StateName = "Paranï¿½",
+            CityName = "Curitiba",
+            UserDoctorId = Guid.NewGuid().ToString(),
+            Active = true,
+            StartDate = startDate
+        };
+
+        // Assert
+        result.StartDate.Should().Be(startDate);
+    }
+
+    [Fact]
+    public void Result_WhenAllStringPropertiesSet_ShouldStoreCorrectly()
+    {
+        // Arrange
+        var name = "Dr. Fernanda Costa";
+        var crm = "567890";
+        var email = "fernanda.costa@example.com";
+        var phone = "(71) 44444-4444";
+        var stateName = "Cearï¿½";
+        var cityName = "Fortaleza";
+
+        // Act
+        var result = new GetInstitutionDoctorAffiliationByIdResult
+        {
+            Id = id,
+            UserDoctorId = userDoctorId,
+            Active = active,
+            StartDate = startDate,
+            UnitId = unitId
+        };
+
+        // Assert
+        result.Id.Should().Be(id);
+        result.UserDoctorId.Should().Be(userDoctorId);
+        result.Active.Should().Be(active);
+        result.StartDate.Should().Be(startDate);
+        result.UnitId.Should().Be(unitId);
+    }
+}
+

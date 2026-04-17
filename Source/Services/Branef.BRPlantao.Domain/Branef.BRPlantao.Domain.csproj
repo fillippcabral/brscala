@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+ <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Branef.BRPlantao.SharedKernel\Branef.BRPlantao.SharedKernel.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Conecti.Common">
+      <HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data">
+      <HintPath>..\..\..\Libraries\Conecti.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Notification">
+      <HintPath>..\..\..\Libraries\Conecti.Notification.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Security">
+      <HintPath>..\..\..\Libraries\Conecti.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Validation">
+      <HintPath>..\..\..\Libraries\Conecti.Validation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+</Project>

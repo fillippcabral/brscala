@@ -1,0 +1,29 @@
+﻿{
+  "$schema": "https://json.schemastore.org/launchsettings.json",
+  "profiles": {
+    "Branef.BRPlantao.Jobs.Localhost": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--console",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Localhost"
+      }
+    },
+    "Branef.BRPlantao.Jobs.Test": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--console",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Test"
+      }
+    },
+    "Branef.BRPlantao.Jobs.Homolog": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "commandLineArgs": "--console",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Homolog"
+      }
+    }
+  }
+}

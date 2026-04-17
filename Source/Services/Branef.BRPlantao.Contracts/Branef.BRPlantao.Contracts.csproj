@@ -1,0 +1,40 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+     <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.S3" Version="4.0.6.10" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="MediatR" Version="13.0.0" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Branef.BRPlantao.SharedKernel\Branef.BRPlantao.SharedKernel.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Reference Include="Conecti.Cache">
+      <HintPath>..\..\..\Libraries\Conecti.Cache.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Common">
+      <HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Security">
+      <HintPath>..\..\..\Libraries\Conecti.Security.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

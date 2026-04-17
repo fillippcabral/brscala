@@ -1,0 +1,36 @@
+- name: Deploy Files
+  hosts: win
+  tasks:
+    - name: Create Api directory
+      ansible.windows.win_file:
+        path: D:\inetpub\wwwroot\api.brplantao.com.br\wwwroot_new
+        state: directory
+    - name: Copy Api files
+      ansible.windows.win_copy:
+        src: /var/deploy/brplantao/Production/api/
+        dest: D:\inetpub\wwwroot\api.brplantao.com.br\wwwroot_new
+    - name: Stop Api application pool 
+      community.windows.win_iis_webapppool:
+        name: api.brplantao.com.br
+        state: stopped
+    - name: Stop Api website
+      community.windows.win_iis_website:
+        name: api.brplantao.com.br
+        state: stopped
+    - name: Copy Api files to website
+      ansible.windows.win_copy:
+        src: D:\inetpub\wwwroot\api.brplantao.com.br\wwwroot_new\
+        dest: D:\inetpub\wwwroot\api.brplantao.com.br\wwwroot
+        remote_src: true
+    - name: Start Api application pool 
+      community.windows.win_iis_webapppool:
+        name: api.brplantao.com.br
+        state: started
+    - name: Start Api website
+      community.windows.win_iis_website:
+        name: api.brplantao.com.br
+        state: started
+    - name: Remove new Api files
+      ansible.windows.win_file:
+        path: D:\inetpub\wwwroot\api.brplantao.com.br\wwwroot_new
+        state: absent

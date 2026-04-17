@@ -1,0 +1,124 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ErrorOnDuplicatePublishOutputFiles>false</ErrorOnDuplicatePublishOutputFiles>
+    <UserSecretsId>b80491bb-9dd5-47aa-8fe0-a78fa15697b2</UserSecretsId>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625</NoWarn>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <Compile Remove="Deploy\**" />
+    <Compile Remove="Services\**" />
+    <Content Remove="Deploy\**" />
+    <Content Remove="Services\**" />
+    <EmbeddedResource Remove="Deploy\**" />
+    <EmbeddedResource Remove="Services\**" />
+    <None Remove="Deploy\**" />
+    <None Remove="Services\**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <EmbeddedResource Include="Configurations\Resources\hangfire-login.html" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="6.0.2" />
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.14" />
+    <PackageReference Include="Hangfire.Console" Version="1.4.2" />
+    <PackageReference Include="Hangfire.SqlServer" Version="1.8.14" />
+    <PackageReference Include="AspNetCore.HealthChecks.UI.Client" Version="6.0.5" />
+    <PackageReference Include="CoralogixCoreNLog" Version="1.1.12" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="ElmahCore" Version="2.1.2" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageReference Include="IdentityModel.AspNetCore" Version="4.3.0" />	
+    <PackageReference Include="Keycloak.AuthServices.Authentication" Version="2.6.0" />
+    <PackageReference Include="Keycloak.AuthServices.Authorization" Version="2.6.0" />
+    <PackageReference Include="Keycloak.AuthServices.Sdk" Version="2.6.0" />	
+    <PackageReference Include="MassTransit" Version="8.3.4" />
+    <PackageReference Include="MassTransit.Kafka" Version="8.3.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="8.0.11" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="8.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning" Version="5.1.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Versioning.ApiExplorer" Version="5.1.0" />
+    <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="8.0.11" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageReference Include="NHibernate" Version="5.5.2" />
+    <PackageReference Include="NLog" Version="5.3.4" />
+    <PackageReference Include="NLog.Extensions.Hosting" Version="5.3.15" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="5.3.15" />
+    <PackageReference Include="Stubble.Core" Version="1.10.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="7.2.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+    <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.3.0" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Branef.BRPlantao.SharedKernel\Branef.BRPlantao.SharedKernel.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Application\Branef.BRPlantao.Application.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Domain\Branef.BRPlantao.Domain.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Infrastructure\Branef.BRPlantao.Infrastructure.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Integration\Branef.BRPlantao.Integration.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Reference Include="Conecti.Cache">
+      <HintPath>..\..\..\Libraries\Conecti.Cache.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Common">
+      <HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs.MassTransit">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.MassTransit.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data">
+      <HintPath>..\..\..\Libraries\Conecti.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data.Nhibernate">
+      <HintPath>..\..\..\Libraries\Conecti.Data.Nhibernate.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.LogSystem">
+      <HintPath>..\..\..\Libraries\Conecti.LogSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Mvc">
+      <HintPath>..\..\..\Libraries\Conecti.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Notification">
+      <HintPath>..\..\..\Libraries\Conecti.Notification.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Security">
+      <HintPath>..\..\..\Libraries\Conecti.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Storage">
+      <HintPath>..\..\..\Libraries\Conecti.Storage.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Trace">
+      <HintPath>..\..\..\Libraries\Conecti.Trace.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Validation">
+      <HintPath>..\..\..\Libraries\Conecti.Validation.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Worker">
+      <HintPath>..\..\..\Libraries\Conecti.Worker.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ProjectExtensions><VisualStudio><UserProperties /></VisualStudio></ProjectExtensions>
+
+</Project>

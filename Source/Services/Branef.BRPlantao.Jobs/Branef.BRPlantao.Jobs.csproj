@@ -1,0 +1,76 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+		<NoWarn>1701;1702;CS8618</NoWarn>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+		<NoWarn>1701;1702;CS8618</NoWarn>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Content Update="appsettings*.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="CoralogixCoreNLog" Version="1.1.12" />
+		<PackageReference Include="Dapper" Version="2.1.35" />
+		<PackageReference Include="Hangfire.AspNetCore" Version="1.8.14" />
+		<PackageReference Include="Hangfire.Console" Version="1.4.2" />
+		<PackageReference Include="Hangfire.SqlServer" Version="1.8.14" />
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting" Version="9.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="9.0.0" />
+		<PackageReference Include="NHibernate" Version="5.5.2" />
+		<PackageReference Include="NLog" Version="5.3.4" />
+		<PackageReference Include="NLog.Extensions.Hosting" Version="5.3.15" />
+		<PackageReference Include="NLog.Extensions.Logging" Version="5.3.15" />
+		<PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Branef.BRPlantao.Infrastructure\Branef.BRPlantao.Infrastructure.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Reference Include="Conecti.Cache">
+			<HintPath>..\..\..\Libraries\Conecti.Cache.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Common">
+			<HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Cqrs">
+			<HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Cqrs.MassTransit">
+			<HintPath>..\..\..\Libraries\Conecti.Cqrs.MassTransit.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Data">
+			<HintPath>..\..\..\Libraries\Conecti.Data.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Data.Nhibernate">
+			<HintPath>..\..\..\Libraries\Conecti.Data.Nhibernate.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.LogSystem">
+			<HintPath>..\..\..\Libraries\Conecti.LogSystem.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Storage">
+			<HintPath>..\..\..\Libraries\Conecti.Storage.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Trace">
+			<HintPath>..\..\..\Libraries\Conecti.Trace.dll</HintPath>
+		</Reference>
+		<Reference Include="Conecti.Worker">
+			<HintPath>..\..\..\Libraries\Conecti.Worker.dll</HintPath>
+		</Reference>
+	</ItemGroup>
+
+</Project>

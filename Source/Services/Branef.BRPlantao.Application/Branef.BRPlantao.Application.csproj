@@ -1,0 +1,67 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  
+   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625;8603</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;8618;8625;8603</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Auths\QueryHandlers\**" />
+    <EmbeddedResource Remove="Auths\QueryHandlers\**" />
+    <None Remove="Auths\QueryHandlers\**" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="12.0.1" />
+    <PackageReference Include="AutoMapper.Extensions.Microsoft.DependencyInjection" Version="12.0.1" />
+    <PackageReference Include="Dapper" Version="2.1.35" />
+    <PackageReference Include="FluentValidation" Version="11.11.0" />
+    <PackageReference Include="Mapster" Version="7.4.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="9.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+    <PackageReference Include="NLog" Version="5.3.4" />
+    <PackageReference Include="NLog.Extensions.Logging" Version="5.3.15" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.9.0" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <ProjectReference Include="..\..\Core\Branef.BRPlantao.SharedKernel\Branef.BRPlantao.SharedKernel.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Domain\Branef.BRPlantao.Domain.csproj" />
+    <ProjectReference Include="..\Branef.BRPlantao.Integration\Branef.BRPlantao.Integration.csproj" />
+  </ItemGroup>
+  
+  <ItemGroup>
+    <Reference Include="Conecti.Common">
+      <HintPath>..\..\..\Libraries\Conecti.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Cqrs.MassTransit">
+      <HintPath>..\..\..\Libraries\Conecti.Cqrs.MassTransit.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Data">
+      <HintPath>..\..\..\Libraries\Conecti.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.LogSystem">
+      <HintPath>..\..\..\Libraries\Conecti.LogSystem.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Mvc">
+      <HintPath>..\..\..\Libraries\Conecti.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Storage">
+      <HintPath>..\..\..\Libraries\Conecti.Storage.dll</HintPath>
+    </Reference>
+    <Reference Include="Conecti.Validation">
+      <HintPath>..\..\..\Libraries\Conecti.Validation.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

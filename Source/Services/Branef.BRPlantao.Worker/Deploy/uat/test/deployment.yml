@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scd-cockpit-worker-deployment
+  namespace: opea-uat-test
+spec:
+  replicas: 1
+  revisionHistoryLimit: 0
+  selector:
+    matchLabels:
+      app: scd-cockpit-worker-deployment
+  template:
+    metadata:
+      labels:
+        app: scd-cockpit-worker-deployment
+        sidecar.istio.io/inject: "false"
+    spec:
+      containers:
+      - name: scd-cockpit-worker-image
+        image: 735010634296.dkr.ecr.sa-east-1.amazonaws.com/opea-scd-uat-ecr:{{IMAGE}}
+        #resources:
+          #limits:
+          #  memory: "128Mi" # 128 mili bytes
+          #  cpu: "500m"     # 500 mili cpu
+        ports:
+        - containerPort: 80
+        env:
+        - name: DOTNET_ENVIRONMENT
+          value: "Test"
+        - name: TZ
+          value: Brazil/East
+      dnsPolicy: "None"
+      dnsConfig:
+        nameservers:
+          - 192.168.10.4
+          - 192.168.10.5
+        searches:
+          - maru.hmg.core.cashway.io
+          - jdspb39519944homl.jdpsti.rtm
